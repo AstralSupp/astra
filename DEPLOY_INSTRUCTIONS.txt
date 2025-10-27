@@ -1,0 +1,91 @@
+==============================================================================
+                    BAILEYS API DEPLOYMENT - DO THIS FIRST
+==============================================================================
+
+YOU NEED TO DO THIS MANUALLY (I can't access your Railway/GitHub account):
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPTION 1: RAILWAY (EASIEST - 5 MINUTES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open this URL in your browser:
+   👉 https://railway.app/new
+
+2. Login with GitHub
+
+3. Click "Deploy from GitHub repo"
+
+4. Search for: fazer-ai/baileys-api
+   Click "Deploy" on that repo
+
+5. After it starts deploying, click on the service card
+
+6. Go to "Variables" tab, add these THREE variables:
+   
+   NODE_ENV = production
+   PORT = 3000
+   BAILEYS_API_KEY = mysecretkey12345
+   
+   (Change "mysecretkey12345" to your own random string)
+
+7. Go to "Data" tab, click "New Volume"
+   Mount path: /app/baileys_sessions
+
+8. Go to "Settings" tab, click "Generate Domain"
+   COPY THE URL IT GENERATES!
+   
+   It will look like: https://baileys-api-production-xxxx.up.railway.app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AFTER YOU HAVE THE RAILWAY URL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Run this command in PowerShell:
+   .\setup-baileys.ps1
+
+Or manually:
+
+1. Test your Baileys API works:
+   Open in browser: https://your-baileys-url.railway.app/health
+   Should show: {"status":"ok"}
+
+2. Go to Supabase Dashboard:
+   👉 https://supabase.com/dashboard/project/jsmdynqzouxfkcjwtjhj/settings/functions
+
+3. Click "Manage secrets"
+
+4. Add TWO secrets:
+   
+   Secret 1:
+   Name: BAILEYS_API_URL
+   Value: https://your-baileys-url.railway.app
+   (NO TRAILING SLASH!)
+   
+   Secret 2:
+   Name: BAILEYS_API_KEY
+   Value: mysecretkey12345
+   (Same key you used in Railway)
+
+5. Refresh your app at http://localhost:8080
+
+6. Go to Settings → Add Inbox → You should see QR code!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ALTERNATIVE: Use the Supabase CLI to set secrets:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+cd supabase
+npx supabase secrets set BAILEYS_API_URL=https://your-url.railway.app --project-ref jsmdynqzouxfkcjwtjhj
+npx supabase secrets set BAILEYS_API_KEY=mysecretkey12345 --project-ref jsmdynqzouxfkcjwtjhj
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEED HELP? The error will disappear once you:
+1. Deploy Baileys API to Railway
+2. Add the URL and Key to Supabase secrets
+
+==============================================================================
+
